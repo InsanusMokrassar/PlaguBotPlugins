@@ -2,6 +2,8 @@
 
 ## 0.30.0
 
+* Add `https://repo.kotlin.link` as the last Maven dependency repository.
+
 ## 0.29.0
 
 * `Versions`:
