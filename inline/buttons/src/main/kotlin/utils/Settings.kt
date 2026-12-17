@@ -11,14 +11,14 @@ import dev.inmo.tgbotapi.extensions.utils.groupChatOrThrow
 import dev.inmo.tgbotapi.extensions.utils.ifFromUser
 import dev.inmo.tgbotapi.libraries.cache.admins.AdminsCacheAPI
 import dev.inmo.tgbotapi.libraries.cache.admins.doAfterVerification
-import dev.inmo.tgbotapi.types.chat.ExtendedBot
+import dev.inmo.tgbotapi.types.chat.BotFullInfo
 import dev.inmo.tgbotapi.utils.code
 import dev.inmo.tgbotapi.utils.link
 import org.koin.core.Koin
 
 suspend fun BehaviourContext.enableSettings(koin: Koin, plugin: InlineButtonsPlugin) {
     val adminsApi = koin.get<AdminsCacheAPI>()
-    val me = koin.getOrNull<ExtendedBot>() ?: getMe()
+    val me = koin.getOrNull<BotFullInfo>() ?: getMe()
     onCommand("settings") { commandMessage ->
         val verified = commandMessage.doAfterVerification(adminsApi) {
             commandMessage.ifFromUser {

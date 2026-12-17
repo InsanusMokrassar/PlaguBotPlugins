@@ -24,28 +24,30 @@ internal suspend fun ChatSettings.sendWelcome(
     recacheChatId: IdChatIdentifier?,
     targetChatId: IdChatIdentifier = this.targetChatId,
     replyTo: MessageId? = null
-) = runCatchingLogging {
-    bot.copyMessage(
-        sourceChatId,
-        sourceMessageId,
-        targetChatId,
-        replyParameters = replyTo ?.let { ReplyParameters(targetChatId, it, allowSendingWithoutReply = true) },
-    )
-}.onFailure {
-    recacheChatId ?.let {
-        if (it is RequestException && it.plainAnswer.contains("message to copy not found")) {
-            return runCatchingLogging {
-                val forwarded = bot.forwardMessage(
-                    fromChatId = sourceChatId,
-                    messageId = sourceMessageId,
-                    toChatId = recacheChatId
-                )
-                bot.copyMessage(
-                    targetChatId,
-                    forwarded.accessibleMessageOrNull() ?: error("Message is expected to be accessible"),
-                    replyParameters = replyTo ?.let { ReplyParameters(targetChatId, it, allowSendingWithoutReply = true) },
-                )
-            }.getOrNull()
+): MessageId? {
+    return runCatchingLogging {
+        bot.copyMessage(
+            sourceChatId,
+            sourceMessageId,
+            targetChatId,
+            replyParameters = replyTo ?.let { ReplyParameters(targetChatId, it, allowSendingWithoutReply = true) },
+        )
+    }.onFailure {
+        recacheChatId ?.let {
+            if (it is RequestException && it.plainAnswer.contains("message to copy not found")) {
+                return runCatchingLogging {
+                    val forwarded = bot.forwardMessage(
+                        fromChatId = sourceChatId,
+                        messageId = sourceMessageId,
+                        toChatId = recacheChatId
+                    )
+                    bot.copyMessage(
+                        targetChatId,
+                        forwarded.accessibleMessageOrNull() ?: error("Message is expected to be accessible"),
+                        replyParameters = replyTo ?.let { ReplyParameters(targetChatId, it, allowSendingWithoutReply = true) },
+                    )
+                }.getOrNull()
+            }
         }
-    }
-}.getOrNull()
+    }.getOrNull()
+}
