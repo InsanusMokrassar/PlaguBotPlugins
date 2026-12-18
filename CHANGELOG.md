@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.30.0
+
+* `Versions`:
+  * `TelegramBotAPILibraries`: `0.33.0` -> `0.34.0`
+  * `PlaguBot`: `14.0.0` -> `15.0.0`
+  * `Dokka`: `2.2.0` -> `2.3.1`
+  * `KSLog`: `2.1.0` -> `3.0.0`
+  * `MicroUtils`: `0.32.0` -> `0.33.2`
+  * `Kotlin`: `2.4.21` -> `2.5.0`
+  * `Serialization`: `1.11.0` -> `1.13.0`
+
+* Use `BotFullInfo` for the settings bot identity with TelegramBotAPI 38.
+
+* Adapt welcome message fallback to an explicit `MessageId?` block body for Kotlin 2.5.
+
+* Add `https://repo.kotlin.link` as the last Maven dependency repository.
+
 ## 0.29.0
 
 * `Versions`:
